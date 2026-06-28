@@ -10,8 +10,6 @@ body,
   min-height: 100vh;
 }
 
-.content {}
-
 .upload {
   height: 90vh;
   display: flex;
@@ -1132,4 +1130,709 @@ svg {
   .card {
     padding: 20px;
   }
+}
+
+/* Container styling */
+.custom-list {
+  list-style: none;
+  /* Removes default bullets */
+  padding: 0;
+  margin: 20px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  max-width: 500px;
+}
+
+/* Individual list item */
+.custom-list li {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  background-color: #f8f9fa;
+  /* Subtle off-white background */
+  border: 1px solid #e9ecef;
+  color: #343a40;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Hover state: lifts item slightly and darkens border */
+.custom-list li:hover {
+  transform: translateX(4px);
+  background-color: #ffffff;
+  border-color: #000000;
+  /* Crisp dark border on hover */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Custom indicator icon (Chevron) */
+.custom-list .list-icon {
+  margin-right: 12px;
+  width: 6px;
+  height: 6px;
+  border-top: 2px solid #6c757d;
+  border-right: 2px solid #6c757d;
+  transform: rotate(45deg);
+  /* Rotates square border into an arrow */
+  transition: border-color 0.2s ease;
+}
+
+/* Change icon color on hover */
+.custom-list li:hover .list-icon {
+  border-color: #000000;
+}
+
+/* Text layout container */
+.custom-list .list-content {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.custom-select {
+  height: 4rem;
+  width: 65vh;
+  font-size: 1.07rem;
+  background-color: #e9cbff;
+  color: #620a68;
+  border-radius: 2rem;
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+.custom-select option {
+  height: 4rem;
+  background-color: #ca94c600;
+  color: #c49acb;
+  font-family: Arial, sans-serif;
+}
+
+/* Form Container */
+.portal-body {
+  display: grid;
+  align-items: center;
+  justify-content: center;
+}
+
+.portal-card {
+  margin: 1rem;
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-bg);
+  max-width: 650px;
+  width: 100%;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px #dfaffe;
+  border: 1px solid var(--border);
+}
+
+.portal-header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.portal-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.portal-header p {
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+/* Layout Grid Helpers */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+/* Form Fields styling */
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #475569;
+}
+
+.label-desc {
+  font-size: 11px;
+  color: var(--text-light);
+  font-weight: normal;
+  margin-left: 4px;
+}
+
+input[type="text"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--purple-light);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--input-bg);
+  color: var(--text-dark);
+  transition: all 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* Custom Toggle Switch for Health Insurance */
+.switch-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-top: 4px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #cbd5e1;
+  transition: .3s;
+  border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .3s;
+  border-radius: 50%;
+}
+
+input:checked+.slider {
+  background-color: #c488f0;
+}
+
+input:checked+.slider:before {
+  transform: translateX(20px);
+}
+
+/* Submit Button */
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #c488f0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: 10px;
+}
+
+.submit-btn:hover {
+  background-color: #883fbc;
+}
+
+/* Responsive UI adjustments */
+@media (max-width: 550px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.upload-photo {
+  padding: 11px;
+  cursor: pointer;
+  border-radius: 5%;
+  background-color: #eeeeee;
+  border: 2px dotted #e0b0ff;
+}
+
+/* Job dashboards */
+
+/* Container */
+.job-container {
+  height: 37vh;
+}
+
+/* Job Card */
+.job-card {
+  /* background-color: #ffffff;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border-left: 5px solid #4f46e5;
+  transition: transform 0.2s ease, box-shadow 0.2s ease; */
+  background-color: #d0a0ef45;
+  border-radius: 12px;
+  padding: 15px;
+  border-left: 5px solid #c488f0;
+  box-shadow: 0 10px 25px rgb(194 178 194);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.job-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 2px 2px 20px #5c257f;
+}
+
+/* Header Section */
+.job-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.company-logo {
+  width: 50px;
+  height: 50px;
+  background-color: #e0e7ff;
+  color: #4f46e5;
+  font-weight: bold;
+  font-size: 0.8rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4px;
+}
+
+.job-title-area {
+  flex-grow: 1;
+}
+
+.job-title {
+  font-size: 1.25rem;
+  color: #1f2937;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.company-name {
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.company-logo {
+  width: 75px;
+  height: 75px;
+  border-radius: 8px;
+  overflow: hidden;
+  /* Keeps the image bounds inside the rounded corners */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  /* Gives a clean white background behind the logo */
+  border: 1px solid #e5e7eb;
+  /* Optional subtle border around the logo square */
+}
+
+.company-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* Ensures the logo scales down nicely without stretching */
+  padding: 4px;
+  /* Optional: adds a little breathing room around the logo image */
+}
+
+.badge {
+  background-color: #fef3c7;
+  color: #d97706;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Details Row */
+.job-details {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.detail-item svg {
+  color: #9ca3af;
+}
+
+/* Description */
+.job-description {
+  color: #4b5563;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* Footer & Interaction */
+.job-footer {
+  gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  padding-top: 9px;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #b689d5;
+}
+
+.job-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background-color: #e4c0ff;
+  color: #550e89;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.btn-apply {
+  background-color: #8d43c4;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.btn-apply:hover {
+  background-color: #a521c7;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 550px) {
+  .job-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+
+  .job-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-apply {
+    text-align: center;
+  }
+}
+
+.jswc-details-container {
+  --jswc-primary: #4f46e5;
+  --jswc-primary-hover: #4338ca;
+  --jswc-text-main: #1f2937;
+  --jswc-text-muted: #6b7280;
+  --jswc-bg-body: #f8fafc;
+  --jswc-bg-card: #ffffff;
+  --jswc-border: #e2e8f0;
+  --jswc-radius: 12px;
+
+  max-width: 1100px;
+  margin: 0 auto;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--jswc-text-main);
+}
+
+/* Explicitly target layout boxes so they ignore external global resets */
+.jswc-details-container *,
+.jswc-details-container *::before,
+.jswc-details-container *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Header UI Elements */
+.jswc-detail-header {
+  background-color: var(--jswc-bg-card);
+  border: 1px solid var(--jswc-border);
+  border-radius: var(--jswc-radius);
+  padding: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.jswc-header-main {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.jswc-company-logo-wrapper {
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--jswc-border);
+}
+
+.jswc-logo-fallback {
+  width: 100%;
+  height: 100%;
+  background-color: #e0e7ff;
+  color: var(--jswc-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  font-weight: bold;
+}
+
+.loading {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jswc-job-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--jswc-text-main);
+  margin-bottom: 6px;
+}
+
+.jswc-company-dept {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--jswc-text-muted);
+  font-size: 1rem;
+}
+
+.jswc-company-name {
+  font-weight: 500;
+  color: var(--jswc-primary);
+}
+
+.jswc-meta-divider {
+  color: var(--jswc-border);
+}
+
+/* Buttons System */
+.jswc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.jswc-btn-primary {
+  background-color: var(--jswc-primary);
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+}
+
+.jswc-btn-primary:hover {
+  background-color: var(--jswc-primary-hover);
+  transform: translateY(-1px);
+}
+
+/* Layout Core Architecture Grid */
+.jswc-job-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.jswc-content-card,
+.jswc-sidebar-card {
+  background-color: var(--jswc-bg-card);
+  border: 1px solid var(--jswc-border);
+  border-radius: var(--jswc-radius);
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+.jswc-section-heading {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--jswc-bg-body);
+  padding-bottom: 12px;
+  color: var(--jswc-text-main);
+}
+
+/* Preserves precise raw text configurations from textarea inputs */
+.jswc-preserve-user-format {
+  white-space: pre-wrap;
+  font-family: inherit;
+  color: #374151;
+  font-size: 1rem;
+}
+
+/* Right Column Sidebar Metadata Rules */
+.jswc-sidebar-heading {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--jswc-text-main);
+}
+
+.jswc-meta-item {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.jswc-meta-icon {
+  font-size: 1.25rem;
+}
+
+.jswc-meta-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.jswc-meta-label {
+  font-size: 0.85rem;
+  color: var(--jswc-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.jswc-meta-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.jswc-sidebar-divider {
+  border: 0;
+  border-top: 1px solid var(--jswc-border);
+  margin: 24px 0;
+}
+
+/* Perks List Styles */
+.jswc-benefits-list {
+  list-style: none;
+}
+
+.jswc-benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+}
+
+.jswc-benefit-highlighted {
+  font-weight: 600;
+  color: #065f46;
+}
+
+/* Clean Responsiveness Settings */
+@media (max-width: 850px) {
+  .jswc-job-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .jswc-detail-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .jswc-header-main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .jswc-header-actions,
+  .jswc-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.modal {
+  --bs-modal-width: 95%;
 }

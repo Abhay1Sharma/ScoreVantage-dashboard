@@ -766,7 +766,7 @@
 //     }
 // }
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
@@ -776,28 +776,48 @@ import Typography from "@mui/material/Typography";
 const backendUrl = "http://localhost:3001";
 
 export default function Hero() {
-    const [loading, setLoading] = useState(false);
     const [file, setFile] = useState(null);
-    // This holds the clean structural dashboard payload from your backend
     const [data, setData] = useState(null);
+    const [loading, setLoading] = useState(false);
     const [resumeData, setResumeData] = useState(null);
+    const [selectedRole, setSelectedRole] = useState(null);
+
+    console.log(selectedRole);
 
     const handleFileChange = async (e) => {
         const selectedFile = e.target.files[0];
         if (!selectedFile) return;
 
-        // Match backend ceiling limits perfectly up to 50MB
-        if (selectedFile.size > 50 * 1024 * 1024) {
-            return alert("File size too big. Maximum allowed size is 50MB.");
+        // Match backend ceiling limits perfectly up to 5MB
+        if (selectedFile.size > 5 * 1024 * 1024) {
+            return alert("File size too big. Maximum allowed size is 5MB.");
         }
 
         setFile(selectedFile);
-        setLoading(true);
+    };
 
+    const selectJob = async (jobRole) => {
+        setSelectedRole(jobRole);
+    }
+
+    useEffect(() => {
+        if(selectedRole && file){
+            doParsing();
+        }
+    }, [selectedRole, file]);
+
+    const doParsing = async () => {
         const formData = new FormData();
-        formData.append("pdfFile", selectedFile);
+        formData.append("pdfFile", file);
+        if (selectedRole) {
+            formData.append("jobRole", selectedRole);
+        } else {
+            formData.append("jobRole", ""); // Or completely omit it
+        }
+        console.log(formData);
 
         try {
+            setLoading(true);
             const res = await axios.post(`${backendUrl}/getText`, formData);
             console.log("Synchronized Dashboard Data Loaded:", res.data);
 
@@ -811,7 +831,7 @@ export default function Hero() {
         } finally {
             setLoading(false);
         }
-    };
+    }
 
     // 1. LOADING / ANALYSIS CONDITIONAL STATE
     if (loading && file) {
@@ -838,11 +858,11 @@ export default function Hero() {
                         <div className="file-preview">
                             <div className="file-icon">📄</div>
                             <div className="file-info">
-                                <div className="file-name">Hello.pdf</div>
-                                <div className="file-size">7 MB</div>
+                                <div className="file-name">{file.name}</div>
+                                <div className="file-size">{`${(file.size / (1024 * 1024)).toFixed(2)} MB`}</div>
                             </div>
                             <span className="status-dot"></span>
-                            <button className="remove-btn" onClick={() => { setLoading(false); setFile(false); setResumeData(null); setData(null) }}><i class="fa-solid fa-xmark fa-float"></i></button>
+                            <button className="remove-btn" onClick={() => { setLoading(false); setFile(false); setResumeData(null); setData(null) }}><i className="fa-solid fa-xmark fa-float"></i></button>
                         </div>
                     </div>
 
@@ -912,13 +932,13 @@ export default function Hero() {
                         Uncover hidden formatting errors and see exactly how recruiter software reads your resume.
                     </p>
                     {/* <div className="upload"> */}
-                    <div className="uploader" style={{ textAlign: "center", marginTop: "4.5rem" }} >
+                    <div className="uploader" style={{ textAlign: "center", marginTop: "3.5rem" }} >
                         <label htmlFor="file" style={{ width: "95vh", userSelect: "none" }}>
                             <div className="drop-zone">
                                 <span className="drop-zone-icon" style={{ fontSize: "32px", display: "block", marginBottom: "8px" }}>📁</span>
                                 <h3><mark>Choose</mark> a PDF or drag it here</h3>
                                 <input type="file" id="file" accept="application/pdf" name="file" style={{ display: "none" }} onChange={handleFileChange} />
-                                <div className="hint">Maximum file size: 50 MB</div>
+                                <div className="hint">Maximum file size: 5 MB</div>
                                 <div className="tags">
                                     <span>.pdf</span>
                                     <span>🔒 Encrypted</span>
@@ -927,6 +947,48 @@ export default function Hero() {
                             </div>
                         </label>
                     </div>
+                </div>
+
+                {/* <label for="cars">Choose a car:</label>
+                <select name="cars" id="cars">
+                    <option value="Select a job role">Select a job role</option>
+                    <option value="volvo">Volvo</option>
+                    <option value="saab">Saab</option>
+                    <option value="opel">Opel</option>
+                    <option value="audi">Audi</option>
+                </select> */}
+
+                <div className="select-container">
+                    {/* <label for="job-role">Choose a job role</label> */}
+                    <select name="job_role" id="job-role" className="custom-select" onChange={(e) => { selectJob(e.target.value) }} required >
+                        <option value="" disabled selected>Select job preferences</option>
+                        <option value="ai-ml-analyst">AI ML Analyst</option>
+                        <option value="android-developer">Android Developer</option>
+                        <option value="applications-developer">Applications Developer</option>
+                        <option value="automation-engineer">Automation Engineer</option>
+                        <option value="backend-engineer">Backend Engineer</option>
+                        <option value="cloud-engineer">Cloud Engineer</option>
+                        <option value="cyber-security">Cyber Security</option>
+                        <option value="data-analysis">Data Analysis</option>
+                        <option value="data-engineer">Data Engineer</option>
+                        <option value="data-science">Data Science</option>
+                        <option value="front-end-developer">Front-End Developer</option>
+                        <option value="full-stack-developer">Full Stack Developer</option>
+                        <option value="java-developer">Java Developer</option>
+                        <option value="operations-engineer">Operations Engineer</option>
+                        <option value="python-developer">Python Developer</option>
+                        <option value="qa-engineer">QA Engineer</option>
+                        <option value="react-js">React JS</option>
+                        <option value="sde">SDE</option>
+                        <option value="sde-intern">SDE Intern</option>
+                        <option value="software-engineer">Software Engineer</option>
+                        <option value="software-testing">Software Testing</option>
+                        <option value="systems-engineer">Systems Engineer</option>
+                        <option value="ui-ux">UI/UX</option>
+                        <option value="web-developer">Web Developer</option>
+                        <option value="web-development">Web Development</option>
+                        <option value="other">Others</option>
+                    </select>
                 </div>
             </div>
         );
@@ -944,7 +1006,7 @@ export default function Hero() {
                     <h2>Resume health overview</h2>
                     <p>⚡ Instant ATS compatibility analysis · powered by lavender AI</p>
                 </div>
-                <div className="btn-primary">
+                <div className="btn-primary" style={{ cursor: "pointer" }} onClick={() => { setData(null); setSelectedRole(null) }}>
                     <i className="ti ti-sparkles"></i> Analyze PDF
                 </div>
             </div>
@@ -1237,6 +1299,9 @@ export default function Hero() {
                             </div>
                         </div>
                     </div>
+
+                    
+
                 </div>
             </div>
         </div>

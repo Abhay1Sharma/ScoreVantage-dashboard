@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import axios from "axios";
 import { useState } from "react";
 import { jwtDecode } from "jwt-decode";
@@ -6,11 +6,12 @@ import { Link } from "react-router-dom";
 
 const frontendUrl = "http://localhost:3000";
 const backendUrl = "http://localhost:3001";
-// const token = localStorage.token;
-// const decodeId = jwtDecode(token).id;
-// console.log(token);
 
 function Hero() {
+    console.log(window.location.origin);
+    const token = localStorage.token;
+    const decodeId = jwtDecode(token).id;
+    console.log(decodeId);
     const [user, setUser] = useState();
 
     const handlelogout = () => {
@@ -19,28 +20,31 @@ function Hero() {
     };
 
 
-    // const userInfo = async () => {
-    //     try {
-    //         const userData = await axios.post(`${backendUrl}/loggedUser`, { Id: decodeId });
-    //         console.log(userData);
-    //         return userData;
-    //     } catch (error) {
-    //         console.log(error);
-    //     }
-    // }
+    const userInfo = async () => {
+        try {
+            const userData = await axios.post(`${backendUrl}/loggedUser`, { Id: decodeId });
+            console.log(userData);
+            setUser(userData.data.user);
+            // return userData;
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    useEffect(() => { userInfo() }, []);
 
     return (
         <>
             < nav className="navbar navbar-expand-lg sticky-top border-bottom" style={{ color: "#b581dc", backgroundColor: "#e9ddf5", height: "4rem", border: "none", position: "sticky", top: 0, zIndex: 100, boxShadow: "none" }
             }>
                 <div className="container-fluid" style={{}}>
-                    <div class="brand">
-                        {/* <i class="fa-solid fa-wand-magic-sparkles brand-icon"></i> */}
+                    <div className="brand">
+                        {/* <i className="fa-solid fa-wand-magic-sparkles brand-icon"></i> */}
                         {/* <img style={{ width: "7.5rem" }} src="https://res.cloudinary.com/duogcdkyj/image/upload/v1782448923/5b7a8eb9-c9a7-461c-b74b-5d3977b844f9_ybzofo.jpg" alt="navbar-logo" /> */}
                         {/* <span>ScoreVantage</span> */}
-                        <div class="scorevantage-badge">
-                            <i class="fa-solid fa-wand-magic-sparkles brand-icon"></i>
-                            <span class="badge-text">ScoreVantage</span>
+                        <div className="scorevantage-badge">
+                            <i className="fa-solid fa-wand-magic-sparkles brand-icon"></i>
+                            <span className="badge-text">ScoreVantage</span>
                         </div>
                     </div>
                     {/* <Link className="navbar-brand" to={"/"} style={{ width: "30%", }}><i className="fa-solid fa-dumbbell" style={{ color: "red", height: "2rem", width: "2rem" }}> < span style={{ color: "#848080ff" }}>Find</span><span style={{ color: "#FF3D00" }}>Buddy</span></i> </Link> */}
@@ -50,21 +54,22 @@ function Hero() {
                     <div style={{ backgroundColor: '#e9ddf5', border: "none" }} className="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul className="navbar-nav mb-2 mb-lg-0" style={{ margin: "0 auto", backgroundColor: "#e9ddf5" }}>
                             <li className="nav-item">
-                                <a href="#" class="nav-item"><i class="fa-solid fa-columns"></i> Dashboard</a>
+                                <Link to="/" className="nav-item"><i className="fa-solid fa-columns"></i> Dashboard</Link>
                             </li>
                             <li className="nav-item">
-                                <a href="#" class="nav-item"><i class="fa-solid fa-folder-open"></i> My Resumes</a>
+                                <a href="#" className="nav-item"><i className="fa-solid fa-folder-open"></i> My Resumes</a>
                                 {/* <Link className="nav-link active m-1.5" to={"/feature"}>My Resumes</Link > */}
                             </li>
                             <li className="nav-item">
-                                <a href="#" class="nav-item"><i class="fa-solid fa-chart-line"></i> Job Match</a>
+                                <Link to="/showjobs" className="nav-item"><i className="fa-solid fa-chart-line"></i> Job Match</Link>
                             </li>
                             <li className="nav-item">
-                                <a href="#" class="nav-item"><i class="fa-solid fa-sliders"></i> Preferences</a>
+                                <Link className="nav-item" to="/addjobs"><i className="fa-solid fa-sliders"></i> Add Jobs </Link>
+                                {/* <a href="#" className="nav-item"><i className="fa-solid fa-sliders"></i> Add Job </a> */}
                             </li>
                             {/* LOGGED IN */}
                             <li className="nav-item" onClick={() => { handlelogout() }} >
-                                <a href="#" class="nav-item"><i class="fa-solid fa-sliders"></i> LogOut </a>
+                                <a href="#" className="nav-item"><i className="fa-solid fa-sliders"></i> LogOut </a>
                             </li>
                         </ul>
 
@@ -80,18 +85,18 @@ function Hero() {
                             />
                         </div>} */}
 
-                        <div className="user-profile" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "1rem" }}>
+                        {user && <div className="user-profile" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "1rem" }}>
                             <div className="user-info">
-                                <span className="user-name">Hello, {"Abhay Sharma"}</span>
+                                <span className="user-name">Hello, {user.username}</span>
                                 <span className="user-role"></span>
                             </div>
-                            <img data-bs-toggle="tooltip" data-bs-placement="bottom" title={`Hello, ${"Abhay Sharma"}`}
+                            <img data-bs-toggle="tooltip" data-bs-placement="bottom" title={`Hello, ${user.username}`}
                                 className="avatar"
-                                src={`https://ui-avatars.com/api/?name=${"Abhay-Sharma"}&background=8e6ab3&color=fff&rounded=true`}
+                                src={`https://ui-avatars.com/api/?name=${user.username}&background=8e6ab3&color=fff&rounded=true`}
                                 alt="Avatar"
 
                             />
-                        </div>
+                        </div>}
 
                     </div>
                 </div>
