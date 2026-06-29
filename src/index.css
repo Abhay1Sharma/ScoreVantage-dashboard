@@ -1378,6 +1378,21 @@ input:checked+.slider:before {
   margin-top: 10px;
 }
 
+.submited {
+  width: 100%;
+  padding: 14px;
+  background-color: #c488f0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: "not-allowed";
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: 10px;
+}
+
 .submit-btn:hover {
   background-color: #883fbc;
 }
@@ -1402,7 +1417,8 @@ input:checked+.slider:before {
 
 /* Container */
 .job-container {
-  height: 37vh;
+  height: max-content;
+  margin-bottom: 2rem;
 }
 
 /* Job Card */
@@ -1503,7 +1519,7 @@ input:checked+.slider:before {
 /* Details Row */
 .job-details {
   display: flex;
-  gap: 20px;
+  gap: 11px;
   margin-bottom: 10px;
   flex-wrap: wrap;
 }
@@ -1525,7 +1541,7 @@ input:checked+.slider:before {
   color: #4b5563;
   font-size: 0.95rem;
   line-height: 1.6;
-  margin-bottom: 15px;
+  margin-bottom: 10px;
 }
 
 /* Footer & Interaction */
@@ -1555,7 +1571,7 @@ input:checked+.slider:before {
 }
 
 .btn-apply {
-  background-color: #8d43c4;
+  background-color: #e0b0ff;
   color: #ffffff;
   text-decoration: none;
   padding: 10px 20px;
@@ -1646,9 +1662,16 @@ input:checked+.slider:before {
   border: 1px solid var(--jswc-border);
 }
 
+.jobDetails-logo {
+  width: 5rem;
+  height: 4.5rem;
+  overflow: hidden;
+}
+
 .jswc-logo-fallback {
   width: 100%;
   height: 100%;
+  overflow: hidden;
   background-color: #e0e7ff;
   color: var(--jswc-primary);
   display: flex;

@@ -782,8 +782,6 @@ export default function Hero() {
     const [resumeData, setResumeData] = useState(null);
     const [selectedRole, setSelectedRole] = useState(null);
 
-    console.log(selectedRole);
-
     const handleFileChange = async (e) => {
         const selectedFile = e.target.files[0];
         if (!selectedFile) return;
@@ -814,14 +812,11 @@ export default function Hero() {
         } else {
             formData.append("jobRole", ""); // Or completely omit it
         }
-        console.log(formData);
 
         try {
             setLoading(true);
             const res = await axios.post(`${backendUrl}/getText`, formData);
             console.log("Synchronized Dashboard Data Loaded:", res.data);
-
-            // Set the structured data to trigger the dashboard view condition
             setData(res.data);
             setResumeData(res.data);
         } catch (error) {

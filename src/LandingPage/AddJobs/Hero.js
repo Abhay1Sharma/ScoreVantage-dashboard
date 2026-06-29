@@ -1,25 +1,31 @@
 import axios from "axios";
-import React from "react"
+import React from "react";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { jwtDecode } from "jwt-decode";
 
 const backendUrl = process.env.REACT_APP_BACKEND_URL;
+const token = localStorage.token;
+const userId = jwtDecode(token).id;
 
 function Hero() {
     const [jobData, setJobData] = useState({
         links: '',
         skills: '',
-        benefits: '',
         location: '',
+        benefits: '',
         job_title: '',
         department: '',
         companyName: '',
         expiry_date: '',
+        employeeType: '',
         companyLogo: null,
-        applyLink: null,
+        jobCreatedBy: userId,
         responsibilities: '',
         health_insurance: false,
     });
+
+    const [wait, setWait] = useState(false);
 
     // 2. Handle input changes cleanly
     const handleChange = (e) => {
@@ -28,6 +34,7 @@ function Hero() {
             console.log(name, files[0]);
             setJobData(prev => ({ ...prev, [name]: files[0] }));
         } else {
+            console.log(name, value);
             setJobData(prev => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
         }
     };
@@ -35,17 +42,21 @@ function Hero() {
     const sumbitJobData = async (e) => {
         try {
             e.preventDefault();
+            setWait(true);
             const formData = new FormData();
 
             Object.keys(jobData).forEach((key) => {
                 formData.append(key, jobData[key]);
             });
             const res = await axios.post(`${backendUrl}/sumbitJobData`, formData);
-            toast.success("Job added successfully!!");
-            setTimeout(() => { window.location.reload() }, 4000);
+            toast.success("Job posted successfully!");
+            setTimeout(() => { window.location.reload() }, 2000);
         } catch (error) {
             console.log(error);
             toast.error("Some Internal error occured");
+            setWait(false);
+        } finally {
+            setWait(false);
         }
     }
 
@@ -61,9 +72,23 @@ function Hero() {
 
                     <form onSubmit={(e) => { sumbitJobData(e) }} >
 
-                        <div className="form-group">
-                            <label htmlFor="companyName">Company/Industry/Organization name</label>
-                            <input type="text" id="companyName" name="companyName" placeholder="e.g., XYZ Company" onChange={(e) => { handleChange(e) }} />
+                        <div className="form-row">
+                            <div className="form-group">
+                                <label htmlFor="companyName">Company/Industry/Organization name</label>
+                                <input type="text" id="companyName" name="companyName" placeholder="e.g., XYZ Company" onChange={(e) => { handleChange(e) }} required />
+                            </div>
+
+                            <div className="form-group">
+                                <label htmlFor="employeeType">Employee Type</label>
+                                <select id="employeeType" name="employeeType" className="select" onChange={(e) => { handleChange(e) }} required >
+                                    <option value="" selected disabled >Select Employee Type</option>
+                                    <option value="Full Time">Full Time</option>
+                                    <option value="Part Time">Part Time</option>
+                                    <option value="Contract">Contract</option>
+                                    <option value="Intership">Internship</option>
+                                    <option vlaue="Freelancer">Freelancer</option>
+                                </select>
+                            </div>
                         </div>
 
                         {/* <!-- Core Info Row --> */}
@@ -74,7 +99,9 @@ function Hero() {
                                     <option value="" disabled >Select job preferences</option>
                                     <option value="AI/ML-Analyst">AI ML Analyst</option>
                                     <option value="Android-Developer">Android Developer</option>
+                                    <option vlaue="Analyst / Senior Analyst (A4/A5 Band)">Analyst / Senior Analyst (A4/A5 Band)</option>
                                     <option value="Applications-Developer">Applications Developer</option>
+                                    <option value="Application Development Associate / Analyst">Application Development Associate / Analyst</option>
                                     <option value="Automation-Engineer">Automation Engineer</option>
                                     <option value="Backend-Engineer">Backend Engineer</option>
                                     <option value="Cloud-Engineer">Cloud Engineer</option>
@@ -86,6 +113,7 @@ function Hero() {
                                     <option value="Full-Stack-Developer">Full Stack Developer</option>
                                     <option value="Java-Developer">Java Developer</option>
                                     <option value="Operations-Engineer">Operations Engineer</option>
+                                    <option value="Programmer Analyst / Associate">Programmer Analyst / Associate</option>
                                     <option value="Python-Developer">Python Developer</option>
                                     <option value="QA-Engineer">QA Engineer</option>
                                     <option value="React-Js">React JS</option>
@@ -115,7 +143,7 @@ function Hero() {
                         {/* Department */}
                         <div className="form-group">
                             <label htmlFor="department">Department</label>
-                            <input type="text" id="department" name="department" placeholder="e.g., Unlimited PTO, Remote work stipend, Annual learning budget..." onChange={(e) => { handleChange(e) }} />
+                            <input type="text" id="department" name="department" placeholder="e.g., ETA/Engineering/CDE/Quality Engineering & Assurance" onChange={(e) => { handleChange(e) }} />
                         </div>
 
                         {/* <!-- Key Responsibilities --> */}
@@ -155,7 +183,7 @@ function Hero() {
                         {/* Add Google forms  */}
                         <div className="form-group">
                             <label htmlFor="links">Add links for apply</label>
-                            <input type="text" id="links" name="applyLink" placeholder="eg. add google link for apply" onChange={(e) => { handleChange(e) }} required />
+                            <input type="text" id="links" name="links" placeholder="eg. add google link for apply" onChange={(e) => { handleChange(e) }} required />
                         </div>
 
                         <div className="form-group">
@@ -166,7 +194,7 @@ function Hero() {
                             </label>
                         </div>
 
-                        <button type="submit" className="submit-btn">Publish Job Specification</button>
+                        {wait ? <button className="submited">Adding...</button> : <button type="submit" className="submit-btn">Add Job</button>}
                     </form>
                 </div>
             </div>

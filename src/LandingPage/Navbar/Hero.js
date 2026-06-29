@@ -4,14 +4,12 @@ import { useState } from "react";
 import { jwtDecode } from "jwt-decode";
 import { Link } from "react-router-dom";
 
-const frontendUrl = "http://localhost:3000";
-const backendUrl = "http://localhost:3001";
+const frontendUrl = process.env.REACT_APP_FRONTEND_URL;
+const backendUrl = process.env.REACT_APP_BACKEND_URL;
 
 function Hero() {
-    console.log(window.location.origin);
     const token = localStorage.token;
     const decodeId = jwtDecode(token).id;
-    console.log(decodeId);
     const [user, setUser] = useState();
 
     const handlelogout = () => {
@@ -25,7 +23,6 @@ function Hero() {
             const userData = await axios.post(`${backendUrl}/loggedUser`, { Id: decodeId });
             console.log(userData);
             setUser(userData.data.user);
-            // return userData;
         } catch (error) {
             console.log(error);
         }
@@ -44,7 +41,7 @@ function Hero() {
                         {/* <span>ScoreVantage</span> */}
                         <div className="scorevantage-badge">
                             <i className="fa-solid fa-wand-magic-sparkles brand-icon"></i>
-                            <span className="badge-text">ScoreVantage</span>
+                            <Link to="http://localhost:3000" className="badge-text" style={{ textDecoration: "none", color: "#985eb7"}}>ScoreVantage</Link>
                         </div>
                     </div>
                     {/* <Link className="navbar-brand" to={"/"} style={{ width: "30%", }}><i className="fa-solid fa-dumbbell" style={{ color: "red", height: "2rem", width: "2rem" }}> < span style={{ color: "#848080ff" }}>Find</span><span style={{ color: "#FF3D00" }}>Buddy</span></i> </Link> */}
