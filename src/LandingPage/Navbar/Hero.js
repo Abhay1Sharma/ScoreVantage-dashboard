@@ -21,7 +21,6 @@ function Hero() {
     const userInfo = async () => {
         try {
             const userData = await axios.post(`${backendUrl}/loggedUser`, { Id: decodeId });
-            console.log(userData);
             setUser(userData.data.user);
         } catch (error) {
             console.log(error);

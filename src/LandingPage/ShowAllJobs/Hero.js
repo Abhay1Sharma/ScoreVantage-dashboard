@@ -9,13 +9,14 @@ const backendUrl = process.env.REACT_APP_BACKEND_URL;
 function Hero() {
     const [ready, setReady] = useState(false);
     const [allJobs, setAllJobs] = useState(null);
+    const [pickJob, setPickJob] = useState(null);
     const [jobDetails, setJobDetails] = useState(null);
+    const [filterJob, setFilterJob] = useState(null);
 
     const fetchAllJobs = async () => {
         try {
             const jobsData = await axios.get(`${backendUrl}/alljobs`);
             setAllJobs(jobsData.data.allJobs);
-            console.log(jobsData.data.allJobs);
             setReady(true);
         } catch (error) {
             console.log(error);
@@ -25,8 +26,14 @@ function Hero() {
     useEffect(() => { fetchAllJobs() }, []);
 
     const jobData = (job) => {
-        console.log(job);
         setJobDetails(job);
+    }
+
+    const filteredJob = (job) => {
+        if(job === "All"){
+            setFilterJob();
+        }
+        setFilterJob(job);
     }
 
     if (!ready) {
@@ -45,7 +52,39 @@ function Hero() {
     return (
         <>
             <div className="alljobs m-4">
-                {allJobs.map((job) => (
+                <div className="selectJob" >
+                    <span type="button" data-value="All" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>All</span>
+                    <span type="button" data-value="AI/ML-Analyst" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>AI ML Analyst</span>
+                    <span type="button" data-value="Android-Developer" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Android Developer</span>
+                    <span type="button" data-value="Analyst-Senior-Analyst" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Analyst / Senior Analyst (A4/A5 Band)</span>
+                    <span type="button" data-value="Applications-Developer" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Applications Developer</span>
+                    <span type="button" data-value="Application-Development-Associate" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Application Development Associate / Analyst</span>
+                    <span type="button" data-value="Automation-Engineer" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Automation Engineer</span>
+                    <span type="button" data-value="Backend-Engineer" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Backend Engineer</span>
+                    <span type="button" data-value="Cloud-Engineer" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Cloud Engineer</span>
+                    <span type="button" data-value="Cyber-Security" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Cyber Security</span>
+                    <span type="button" data-value="Data-Analysis" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Data Analysis</span>
+                    <span type="button" data-value="Data-Engineer" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Data Engineer</span>
+                    <span type="button" data-value="Data-Science" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Data Science</span>
+                    <span type="button" data-value="Front-End-Developer" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Front-End Developer</span>
+                    <span type="button" data-value="Full-Stack-Developer" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Full Stack Developer</span>
+                    <span type="button" data-value="Java-Developer" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Java Developer</span>
+                    <span type="button" data-value="Operations-Engineer" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Operations Engineer</span>
+                    <span type="button" data-value="Programmer-Analyst" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Programmer Analyst / Associate</span>
+                    <span type="button" data-value="Python-Developer" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Python Developer</span>
+                    <span type="button" data-value="QA-Engineer" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>QA Engineer</span>
+                    <span type="button" data-value="React-Js" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>React JS</span>
+                    <span type="button" data-value="SDE-Role" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>SDE Role</span>
+                    <span type="button" data-value="SDE-Intern" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>SDE Intern</span>
+                    <span type="button" data-value="Software-Engineer" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Software Engineer</span>
+                    <span type="button" data-value="Software-Testing" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Software Testing</span>
+                    <span type="button" data-value="Systems-Engineer" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Systems Engineer</span>
+                    <span type="button" data-value="UI-UX" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>UI/UX</span>
+                    <span type="button" data-value="Web-Developer" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Web Developer</span>
+                    <span type="button" data-value="Web-Development" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Web Development</span>
+                    <span type="button" data-value="Others" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Others</span>
+                </div>
+                {allJobs.filter((job) => filterJob !== null ? job.job_title === filterJob : job).map((job) => (
                     <div className="job-container" key={job._id}>
                         <article className="job-card">
                             <div className="job-header">
@@ -54,7 +93,7 @@ function Hero() {
                                 </div>
                                 <div className="job-title-area">
                                     <h2 className="job-title">{job?.job_title}</h2>
-                                    <p className="company-name">{job?.companyName}</p>
+                                    <p className="company-name">{job?.companyName + filterJob}</p>
                                 </div>
                                 <span className="badge featured">Featured</span>
                             </div>

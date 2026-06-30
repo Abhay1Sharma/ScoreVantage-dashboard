@@ -1855,3 +1855,39 @@ input:checked+.slider:before {
 .modal {
   --bs-modal-width: 95%;
 }
+
+/* 1. The main outer container wrapper */
+.alljobs {
+  overflow: hidden;
+  /* Keeps everything strictly contained */
+}
+
+/* 2. The scrollable container */
+.selectJob {
+  height: 3.5rem;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+}
+
+/* 3. The individual items */
+.job-box {
+  width: max-content;
+  height: 2rem;
+  color: purple;
+  margin-right: 1rem;
+  padding: 1rem;
+  background-color: #e0b0ff36;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  border: 1px solid #9364b2;
+}
