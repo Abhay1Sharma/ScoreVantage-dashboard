@@ -5,13 +5,16 @@ import React, { useState } from "react";
 import { BlinkBlur } from "react-loading-indicators";
 
 const backendUrl = process.env.REACT_APP_BACKEND_URL;
+const token = localStorage.token;
+const Id = token ? jwtDecode(token).id : null;
+
 
 function Hero() {
     const [ready, setReady] = useState(false);
     const [allJobs, setAllJobs] = useState(null);
     const [pickJob, setPickJob] = useState(null);
-    const [jobDetails, setJobDetails] = useState(null);
     const [filterJob, setFilterJob] = useState(null);
+    const [jobDetails, setJobDetails] = useState(null);
 
     const fetchAllJobs = async () => {
         try {
@@ -25,13 +28,15 @@ function Hero() {
 
     useEffect(() => { fetchAllJobs() }, []);
 
-    const jobData = (job) => {
+    const jobData = async (job) => {
         setJobDetails(job);
+        const res = await axios.post(`${backendUrl}/viewJob`, { jobId: job._id, userId: Id });
+        console.log(res);
     }
 
     const filteredJob = (job) => {
-        if(job === "All"){
-            setFilterJob();
+        if (job === "All") {
+            return setFilterJob(null);
         }
         setFilterJob(job);
     }
@@ -48,6 +53,8 @@ function Hero() {
         )
     }
 
+    const alljobsData = allJobs.filter((job) => filterJob !== null ? job.job_title === filterJob : job);
+
 
     return (
         <>
@@ -56,7 +63,7 @@ function Hero() {
                     <span type="button" data-value="All" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>All</span>
                     <span type="button" data-value="AI/ML-Analyst" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>AI ML Analyst</span>
                     <span type="button" data-value="Android-Developer" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Android Developer</span>
-                    <span type="button" data-value="Analyst-Senior-Analyst" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Analyst / Senior Analyst (A4/A5 Band)</span>
+                    <span type="button" data-value="Analyst / Senior-Analyst (A4/A5 Band)" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Analyst / Senior Analyst (A4/A5 Band)</span>
                     <span type="button" data-value="Applications-Developer" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Applications Developer</span>
                     <span type="button" data-value="Application-Development-Associate" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Application Development Associate / Analyst</span>
                     <span type="button" data-value="Automation-Engineer" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Automation Engineer</span>
@@ -84,7 +91,16 @@ function Hero() {
                     <span type="button" data-value="Web-Development" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Web Development</span>
                     <span type="button" data-value="Others" className="job-box" onClick={(e) => { filteredJob(e.target.dataset.value) }}>Others</span>
                 </div>
-                {allJobs.filter((job) => filterJob !== null ? job.job_title === filterJob : job).map((job) => (
+
+                {alljobsData.length === 0 &&
+                    <div className="no-jobs-box container" >
+                        <h3 className="heading">No Jobs Found for {filterJob}</h3>
+                        <p>
+                            We couldn't find anything matching your filters. Try adjusting your search!
+                        </p>
+                    </div>
+                }
+                {alljobsData.map((job) => (
                     <div className="job-container" key={job._id}>
                         <article className="job-card">
                             <div className="job-header">
@@ -93,7 +109,7 @@ function Hero() {
                                 </div>
                                 <div className="job-title-area">
                                     <h2 className="job-title">{job?.job_title}</h2>
-                                    <p className="company-name">{job?.companyName + filterJob}</p>
+                                    <p className="company-name">{job?.companyName}</p>
                                 </div>
                                 <span className="badge featured">Featured</span>
                             </div>
@@ -133,7 +149,7 @@ function Hero() {
             {/* View Job Details */}
             {/* <!-- Modal --> */}
             <div className="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabIndex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-                <div className="modal-dialog modal-dialog-scrollable">
+                <div className="modal-dialog modal-dialog-centered modal-dialog-scrollable">
                     <div className="modal-content">
                         <div className="modal-header">
                             <h1 className="modal-title fs-5" id="staticBackdropLabel">Job Details</h1>
@@ -209,7 +225,7 @@ function Hero() {
                                                 {/* <li className="jswc-benefit-item">
                                                     <span className="jswc-benefit-icon">🎁</span>
                                                     <div className="jswc-preserve-user-format">401(k) matching, $1000 remote work stipend, Unlimited PTO.</div>
-                                                </li> */}
+                                                    </li> */}
 
                                             </ul>
                                         </div>

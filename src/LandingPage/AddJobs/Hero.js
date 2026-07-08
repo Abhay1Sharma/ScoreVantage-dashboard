@@ -6,10 +6,11 @@ import { jwtDecode } from "jwt-decode";
 
 const backendUrl = process.env.REACT_APP_BACKEND_URL;
 const token = localStorage.token;
-const userId = jwtDecode(token).id;
+const userId = token ? jwtDecode(token).id : null;
 
 function Hero() {
     const [jobData, setJobData] = useState({
+        userId: userId,
         links: '',
         skills: '',
         location: '',
@@ -20,7 +21,6 @@ function Hero() {
         expiry_date: '',
         employeeType: '',
         companyLogo: null,
-        jobCreatedBy: userId,
         responsibilities: '',
         health_insurance: false,
     });

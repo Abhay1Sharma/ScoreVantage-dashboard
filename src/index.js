@@ -1,78 +1,114 @@
-import './index.css'
+import './index.css';
 import React, { useEffect, useState } from 'react';
 import ReactDOM from "react-dom/client";
 import { Toaster } from 'react-hot-toast';
-import { ToastContainer } from "react-toastify";
+import axios from 'axios';
+import { jwtDecode } from 'jwt-decode';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { BlinkBlur } from "react-loading-indicators"
+import { BlinkBlur } from "react-loading-indicators";
 
 import Home from './LandingPage/Home/Hero.js';
 import Navbar from './LandingPage/Navbar/Navbar.js';
 import AddJobs from './LandingPage/AddJobs/AddJobs.js';
 import ShowAllJobs from './LandingPage/ShowAllJobs/ShowAllJobs.js';
+import HrDashboard from './LandingPage/HrDashboard/HrDashboard.js';
+import UserTypesGateway from './LandingPage/UserTypesGateway/UserTypesGateway.js';
+import CandidateDashboard from "./LandingPage/CandidateDashboard/CandidateDashboard.js";
+import Footer from './Footer/Footer.js';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
-const frontendUrl = process.env.REACT_APP_FRONTEND_URL;
+const frontendUrl = "http://localhost:3000";
+const backendUrl = process.env.REACT_APP_BACKEND_URL || "http://localhost:3002";
 
 function App() {
   const [ready, setReady] = useState(false);
+  const [user, setUser] = useState(null);
 
-  useEffect(() => {
+  const fetchUserData = async (token) => {
+    try {
+      const userId = jwtDecode(token).id;
+      const userData = await axios.post(`${backendUrl}/loggedUser`, { Id: userId });
+      setUser(userData.data.user);
+    } catch (error) {
+      console.error("Error fetching user session data:", error);
+      localStorage.removeItem("token"); // Clear broken token
+    }
+  };
+
+  const applyToken = async () => {
     const params = new URLSearchParams(window.location.search);
     const urlToken = params.get("token");
     const localToken = localStorage.getItem("token");
 
     if (urlToken) {
-      console.log(urlToken);
-      // Case 1: New login, token is in the URL
+      // Case 1: New login via URL parameter
       localStorage.setItem("token", urlToken);
+      await fetchUserData(urlToken);
       window.history.replaceState({}, document.title, window.location.pathname);
       setReady(true);
     } else if (localToken) {
-      // Case 2: Refresh, token is already in localStorage
+      // Case 2: Page refresh - now successfully fetches the user profile again!
+      await fetchUserData(localToken);
       setReady(true);
     } else {
-      // Case 3: No token anywhere, redirect to login
-      window.location.href = `${frontendUrl}`;
+      // Case 3: No token present. Only redirect if the user isn't already on the landing page
+      if (window.location.origin !== frontendUrl) {
+        window.location.href = `${frontendUrl}`;
+      } else {
+        setReady(true); // Let them view the landing page safely without a loop
+      }
     }
+  };
+
+  useEffect(() => {
+    applyToken();
   }, []);
 
+  // Loading state guard
   if (!ready) {
     return (
-      <>
-        <div className="loading">
-          <BlinkBlur color="#9a5eb4" size="small" text="Please Wait " textColor="" />
-        </div>
-      </>
-    )
+      <div className="loading">
+        <BlinkBlur color="#9a5eb4" size="small" text="Please Wait " />
+      </div>
+    );
   }
 
+  // Profile completeness check (runs after ready state checks)
+  if (user && !user.isProfileCompleted) {
+    return <UserTypesGateway />;
+  }
 
   return (
     <BrowserRouter>
       <div className="page-wrapper">
         <div className="content">
           <Navbar />
-          <Toaster toastOptions={{
-            // Define default options
-            duration: 5000,
-            removeDelay: 1000,
-            // Default options for specific types
-            success: {
-              duration: 4000,
-            },
-          }}
+          <Toaster
+            toastOptions={{
+              duration: 5000,
+              removeDelay: 1000,
+              success: { duration: 4000 },
+            }}
           />
           <Routes>
-            <Route path="/" element={<Home />}></Route>
-            <Route path="/addjobs" element={<AddJobs />}></Route>
-            <Route path="/showjobs" element={<ShowAllJobs />}></Route>
+            {/* Conditional Root Route Configuration */}
+            {user && user.isProfileCompleted && user.isStudent ? (
+              <Route path="/" element={<CandidateDashboard />} />
+            ) :
+              <Route path="/" element={<HrDashboard />} />
+            }
+
+            <Route path="/upload-resume" element={<Home />} />
+            <Route path="/addjobs" element={<AddJobs />} />
+            <Route path="/showjobs" element={<ShowAllJobs />} />
+            <Route path="/my-dashboard" element={<CandidateDashboard />} />
           </Routes>
+          <Footer />
         </div>
       </div>
     </BrowserRouter>
-  )
+  );
 }
 
-root.render(<App />)
+root.render(<App />);

@@ -8,9 +8,9 @@ const frontendUrl = process.env.REACT_APP_FRONTEND_URL;
 const backendUrl = process.env.REACT_APP_BACKEND_URL;
 
 function Hero() {
-    const token = localStorage.token;
-    const decodeId = jwtDecode(token).id;
     const [user, setUser] = useState();
+    const token = localStorage.token;
+    const decodeId = token ? jwtDecode(token).id : null;
 
     const handlelogout = () => {
         localStorage.clear();
@@ -22,6 +22,7 @@ function Hero() {
         try {
             const userData = await axios.post(`${backendUrl}/loggedUser`, { Id: decodeId });
             setUser(userData.data.user);
+            console.log(user);
         } catch (error) {
             console.log(error);
         }
@@ -40,7 +41,7 @@ function Hero() {
                         {/* <span>ScoreVantage</span> */}
                         <div className="scorevantage-badge">
                             <i className="fa-solid fa-wand-magic-sparkles brand-icon"></i>
-                            <Link to="http://localhost:3000" className="badge-text" style={{ textDecoration: "none", color: "#985eb7"}}>ScoreVantage</Link>
+                            <Link to="http://localhost:3000" className="badge-text" style={{ textDecoration: "none", color: "#985eb7" }}>ScoreVantage</Link>
                         </div>
                     </div>
                     {/* <Link className="navbar-brand" to={"/"} style={{ width: "30%", }}><i className="fa-solid fa-dumbbell" style={{ color: "red", height: "2rem", width: "2rem" }}> < span style={{ color: "#848080ff" }}>Find</span><span style={{ color: "#FF3D00" }}>Buddy</span></i> </Link> */}
@@ -50,10 +51,13 @@ function Hero() {
                     <div style={{ backgroundColor: '#e9ddf5', border: "none" }} className="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul className="navbar-nav mb-2 mb-lg-0" style={{ margin: "0 auto", backgroundColor: "#e9ddf5" }}>
                             <li className="nav-item">
-                                <Link to="/" className="nav-item"><i className="fa-solid fa-columns"></i> Dashboard</Link>
+                                {
+                                    user && user.isStudent ? <Link to="/" className="nav-item"><i className="fa-solid fa-columns"></i> My Dashboard</Link> :
+                                    <Link to="/" className="nav-item"><i className="fa-solid fa-columns"></i>My Dashboard</Link>
+                                }
                             </li>
                             <li className="nav-item">
-                                <a href="#" className="nav-item"><i className="fa-solid fa-folder-open"></i> My Resumes</a>
+                                <Link style={{ textDecortion: "none" }} to="/upload-resume" className="nav-item"><i className="fa-solid fa-folder-open"></i> Upload Resume </Link>
                                 {/* <Link className="nav-link active m-1.5" to={"/feature"}>My Resumes</Link > */}
                             </li>
                             <li className="nav-item">
