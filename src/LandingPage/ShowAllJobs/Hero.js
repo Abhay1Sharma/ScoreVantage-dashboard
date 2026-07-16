@@ -8,13 +8,13 @@ const backendUrl = process.env.REACT_APP_BACKEND_URL;
 const token = localStorage.token;
 const Id = token ? jwtDecode(token).id : null;
 
-
 function Hero() {
     const [ready, setReady] = useState(false);
     const [allJobs, setAllJobs] = useState(null);
     const [pickJob, setPickJob] = useState(null);
     const [filterJob, setFilterJob] = useState(null);
     const [jobDetails, setJobDetails] = useState(null);
+    const [appltToJob, setApplyToJob] = useState(null);
 
     const fetchAllJobs = async () => {
         try {
@@ -28,9 +28,19 @@ function Hero() {
 
     useEffect(() => { fetchAllJobs() }, []);
 
-    const jobData = async (job) => {
+    const jobData = async (job, action) => {
+
+        console.log(action);
+
+        if (action === "Apply") {
+            const applyToJobs = await axios.post(`${backendUrl}/applyToJob`, { userId: Id, jobData: job, actionType: action });
+            console.log(applyToJobs);
+            return;
+        }
+
         setJobDetails(job);
         const res = await axios.post(`${backendUrl}/viewJob`, { jobId: job._id, userId: Id });
+        // const viewToJobs = await axios.post(`${backendUrl}/applyToJob`, { userId: Id, jobData: job, actionType: action });
         console.log(res);
     }
 
@@ -93,15 +103,15 @@ function Hero() {
                 </div>
 
                 {alljobsData.length === 0 &&
-                    <div className="no-jobs-box container" >
-                        <h3 className="heading">No Jobs Found for {filterJob}</h3>
+                    <div className="no-jobs-box container" style={{ height: "75vh" }}>
+                        <h3 className="heading">No Jobs Found {filterJob}</h3>
                         <p>
                             We couldn't find anything matching your filters. Try adjusting your search!
                         </p>
                     </div>
                 }
                 {alljobsData.map((job) => (
-                    <div className="job-container" key={job._id}>
+                    <div className="job-container" key={job._id || job.id}>
                         <article className="job-card">
                             <div className="job-header">
                                 <div className="company-logo">
@@ -137,8 +147,8 @@ function Hero() {
                                 </div>
 
                                 <div>
-                                    <a type="button" className="btn-apply" data-bs-toggle="modal" data-bs-target="#staticBackdrop" style={{ marginRight: "1rem" }} onClick={() => { jobData(job) }}>View Details</a>
-                                    <a type="button" href={job?.applyLink} className="btn-apply">Apply Now</a>
+                                    <a type="button" className="btn-apply" data-bs-toggle="modal" data-bs-target="#staticBackdrop" style={{ marginRight: "1rem" }} onClick={() => { jobData(job, "view") }}>View Details</a>
+                                    <a type="button" href={job?.applyLink} className="btn-apply" onClick={() => { jobData(job, "Apply") }}>Apply Now</a>
                                 </div>
                             </div>
                         </article>

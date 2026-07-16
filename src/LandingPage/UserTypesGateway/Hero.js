@@ -1,11 +1,13 @@
 import React, { useState } from "react";
-import EmployeeForm from "../HrForm/EmployeeForm.js";
+import { jwtDecode } from "jwt-decode";
+import HrForm from "../HrForm/HrForm.js";
+
+const token = localStorage.token;
+const userId = token ? jwtDecode(token).id : null;
 
 function Hero() {
   const [hoveredCard, setHoveredCard] = useState(null); // 'student' | 'employee' | null
   const [selectedType, setSelectedType] = useState(null);
-
-  console.log(selectedType);
 
   const handleSelection = (type) => {
     setSelectedType(type);
@@ -14,7 +16,7 @@ function Hero() {
   if (selectedType) {
     return (
       <>
-        <EmployeeForm userType={selectedType} />
+        <HrForm type={selectedType}/>
       </>
     )
   }

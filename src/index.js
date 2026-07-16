@@ -9,16 +9,18 @@ import { BlinkBlur } from "react-loading-indicators";
 
 import Home from './LandingPage/Home/Hero.js';
 import Navbar from './LandingPage/Navbar/Navbar.js';
+import Footer from './LandingPage/Footer/Footer.js';
 import AddJobs from './LandingPage/AddJobs/AddJobs.js';
+import Archeive from './LandingPage/Archeive/Archeive.js';
 import ShowAllJobs from './LandingPage/ShowAllJobs/ShowAllJobs.js';
 import HrDashboard from './LandingPage/HrDashboard/HrDashboard.js';
+import AllCandidates from './LandingPage/AllCandidates/AllCandidates.js';
 import UserTypesGateway from './LandingPage/UserTypesGateway/UserTypesGateway.js';
 import CandidateDashboard from "./LandingPage/CandidateDashboard/CandidateDashboard.js";
-import Footer from './Footer/Footer.js';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
-const frontendUrl = "http://localhost:3000";
+const frontendUrl = process.env.REACT_APP_FRONTEND_URL || "http://localhost:3000";
 const backendUrl = process.env.REACT_APP_BACKEND_URL || "http://localhost:3002";
 
 function App() {
@@ -76,7 +78,7 @@ function App() {
 
   // Profile completeness check (runs after ready state checks)
   if (user && !user.isProfileCompleted) {
-    return <UserTypesGateway />;
+    return <UserTypesGateway />
   }
 
   return (
@@ -99,9 +101,11 @@ function App() {
               <Route path="/" element={<HrDashboard />} />
             }
 
-            <Route path="/upload-resume" element={<Home />} />
             <Route path="/addjobs" element={<AddJobs />} />
+            <Route path="/upload-resume" element={<Home />} />
             <Route path="/showjobs" element={<ShowAllJobs />} />
+            <Route path="/archeive" element={<Archeive />}></Route>
+            <Route path="/view-candidates" element={<AllCandidates />} />
             <Route path="/my-dashboard" element={<CandidateDashboard />} />
           </Routes>
           <Footer />

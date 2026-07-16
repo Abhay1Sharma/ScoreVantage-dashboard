@@ -1,13 +1,19 @@
 import axios from "axios";
 import { jwtDecode } from "jwt-decode";
 import React, { useState } from "react";
+import toast from "react-hot-toast";
 import StudentForm from "../StudentForm/StudentForm.js";
 
 const backendUrl = process.env.REACT_APP_BACKEND_URL;
+const dashboardUrl = process.env.REACT_APP_DASHBOARD_URL;
 const token = localStorage.token;
 const userId = token ? jwtDecode(token).id : null;
 
-function Hero({ user }) {
+if (!token) {
+    window.location.reload();
+}
+
+function Hero({ type }) {
     const [formData, setFormData] = useState({
         organizationName: "",
         workExperience: "",
@@ -15,12 +21,12 @@ function Hero({ user }) {
         hrContactPhone: "",
         departmentScope: "",
         corporateLocation: "",
-        employeeType: user,
-        userId: userId
+        userId: userId,
     });
 
-    const [profilePhoto, setProfilePhoto] = useState(null);
+    const [wait, setWait] = useState(false);
     const [orgPhoto, setOrgPhoto] = useState(null);
+    const [profilePhoto, setProfilePhoto] = useState(null);
     const [focusedField, setFocusedField] = useState(null);
 
     const handleInputChange = (e) => {
@@ -41,14 +47,18 @@ function Hero({ user }) {
         try {
             const form = new FormData();
 
+            setWait(true);
+
             // 1. Append standard text data
-            Object.entries(formData).forEach(([key, value]) => {
+            Object.entries(formData).forEach((key, value) => {
+                console.log(key, value);
                 form.append(key, value);
             });
 
             // 2. Append file binaries safely if they exist
             if (orgPhoto) form.append("orgPhoto", orgPhoto);
             if (profilePhoto) form.append("profilePhoto", profilePhoto);
+            form.append("userId", userId);
 
             console.log("Deploying data package payload...");
             const submitForm = await axios.post(`${backendUrl}/sumbitHrInfo`, form, {
@@ -57,10 +67,12 @@ function Hero({ user }) {
                 }
             });
             console.log("Server Response:", submitForm.data);
-            window.location.origin = `${backendUrl}/dashboard`;
-
+            toast.success("Profile Successfully Created!");
+            setTimeout(() => { window.location.href = `${dashboardUrl}` }, 3000);
         } catch (error) {
             console.error("Submission Error:", error);
+        } finally {
+            setWait(false);
         }
     };
 
@@ -79,11 +91,11 @@ function Hero({ user }) {
         transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)"
     });
 
-    if (user === "student") {
+    if (type === "student") {
 
         return (
             <>
-                <StudentForm />
+                <StudentForm userId={userId} />
             </>
         )
     }
@@ -165,7 +177,7 @@ function Hero({ user }) {
                                             border: "1px dashed rgba(196, 136, 240, 0.4)", cursor: "pointer", position: "relative", overflow: "hidden",
                                             transition: "all 0.3s ease"
                                         }}>
-                                            <input type="file" accept="image/*" onChange={(e) => handleFileChange(e, "organization")} style={{ display: "none" }} />
+                                            <input type="file" accept="image/*" onChange={(e) => handleFileChange(e, "organization")} style={{ display: "none" }} required/>
                                             {orgPhoto ? (
                                                 <img src={URL.createObjectURL(orgPhoto)} alt="Org Preview" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                                             ) : (
@@ -190,7 +202,7 @@ function Hero({ user }) {
                                             type="text" name="organizationName" placeholder="e.g. Acme Tech Solutions"
                                             value={formData.organizationName} onChange={handleInputChange}
                                             onFocus={() => setFocusedField("organizationName")} onBlur={() => setFocusedField(null)}
-                                            style={getInputStyle("organizationName")}
+                                            style={getInputStyle("organizationName")} required
                                         />
                                     </div>
 
@@ -200,7 +212,7 @@ function Hero({ user }) {
                                             type="text" name="workExperience" placeholder="e.g. 4.5 Years"
                                             value={formData.workExperience} onChange={handleInputChange}
                                             onFocus={() => setFocusedField("workExperience")} onBlur={() => setFocusedField(null)}
-                                            style={getInputStyle("workExperience")}
+                                            style={getInputStyle("workExperience")} required
                                         />
                                     </div>
 
@@ -210,7 +222,7 @@ function Hero({ user }) {
                                             type="text" name="departmentScope" placeholder="e.g. Deep Engineering Frameworks"
                                             value={formData.departmentScope} onChange={handleInputChange}
                                             onFocus={() => setFocusedField("departmentScope")} onBlur={() => setFocusedField(null)}
-                                            style={getInputStyle("departmentScope")}
+                                            style={getInputStyle("departmentScope")} required
                                         />
                                     </div>
 
@@ -220,7 +232,7 @@ function Hero({ user }) {
                                             type="text" name="corporateLocation" placeholder="e.g. Noida, India Cluster"
                                             value={formData.corporateLocation} onChange={handleInputChange}
                                             onFocus={() => setFocusedField("corporateLocation")} onBlur={() => setFocusedField(null)}
-                                            style={getInputStyle("corporateLocation")}
+                                            style={getInputStyle("corporateLocation")} required
                                         />
                                     </div>
                                 </div>
@@ -236,7 +248,7 @@ function Hero({ user }) {
                                             type="email" name="hrContactEmail" placeholder="hr@domain.com"
                                             value={formData.hrContactEmail} onChange={handleInputChange}
                                             onFocus={() => setFocusedField("hrContactEmail")} onBlur={() => setFocusedField(null)}
-                                            style={getInputStyle("hrContactEmail")}
+                                            style={getInputStyle("hrContactEmail")} required
                                         />
                                     </div>
 
@@ -246,15 +258,15 @@ function Hero({ user }) {
                                             type="tel" name="hrContactPhone" placeholder="+91 XXXXX XXXXX"
                                             value={formData.hrContactPhone} onChange={handleInputChange}
                                             onFocus={() => setFocusedField("hrContactPhone")} onBlur={() => setFocusedField(null)}
-                                            style={getInputStyle("hrContactPhone")}
+                                            style={getInputStyle("hrContactPhone")} required
                                         />
                                     </div>
                                 </div>
                             </div>
 
                             <div style={{ borderTop: "1px solid #f5f2f8", paddingTop: "32px", display: "flex", justifyContent: "flex-end" }}>
-                                <button type="submit" style={{
-                                    backgroundColor: "#0c090e",
+                                {!wait ? <button type="submit" style={{
+                                    backgroundColor: "#bc87df",
                                     color: "#ffffff",
                                     border: "none",
                                     borderRadius: "100px",
@@ -273,7 +285,28 @@ function Hero({ user }) {
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                                     </svg>
+                                </button> : 
+
+                                 <button style={{
+                                    backgroundColor: "#c8adda",
+                                    color: "#ffffff",
+                                    border: "none",
+                                    borderRadius: "100px",
+                                    coursor: "none",
+                                    padding: "18px 40px",
+                                    fontSize: "14px",
+                                    fontWeight: "600",
+                                    cursor: "pointer",
+                                    letterSpacing: "0.2px",
+                                    boxShadow: "0 16px 32px rgba(12, 9, 14, 0.12)",
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: "12px",
+                                    transition: "all 0.3s ease"
+                                }}>
+                                    Wait for seconds..
                                 </button>
+                                }
                             </div>
 
                         </form>

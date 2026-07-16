@@ -1,6 +1,6 @@
 import Hero from "./Hero.js";
 
-function UserTypesGateway() {
+function UserTypesGateway({ employeeType }) {
 
     return (
         <>
@@ -9,4 +9,4 @@ function UserTypesGateway() {
     )
 }
 
-export default UserTypesGateway;''
+export default UserTypesGateway;

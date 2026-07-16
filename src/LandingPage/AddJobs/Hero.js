@@ -27,11 +27,9 @@ function Hero() {
 
     const [wait, setWait] = useState(false);
 
-    // 2. Handle input changes cleanly
     const handleChange = (e) => {
         const { name, value, type, checked, files } = e.target;
         if (name === "companyLogo") {
-            console.log(name, files[0]);
             setJobData(prev => ({ ...prev, [name]: files[0] }));
         } else {
             console.log(name, value);

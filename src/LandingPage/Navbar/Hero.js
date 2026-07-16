@@ -22,7 +22,6 @@ function Hero() {
         try {
             const userData = await axios.post(`${backendUrl}/loggedUser`, { Id: decodeId });
             setUser(userData.data.user);
-            console.log(user);
         } catch (error) {
             console.log(error);
         }
@@ -53,23 +52,31 @@ function Hero() {
                             <li className="nav-item">
                                 {
                                     user && user.isStudent ? <Link to="/" className="nav-item"><i className="fa-solid fa-columns"></i> My Dashboard</Link> :
-                                    <Link to="/" className="nav-item"><i className="fa-solid fa-columns"></i>My Dashboard</Link>
+                                        <Link to="/" className="nav-item"><i className="fa-solid fa-columns"></i>My Dashboard</Link>
                                 }
                             </li>
-                            <li className="nav-item">
-                                <Link style={{ textDecortion: "none" }} to="/upload-resume" className="nav-item"><i className="fa-solid fa-folder-open"></i> Upload Resume </Link>
-                                {/* <Link className="nav-link active m-1.5" to={"/feature"}>My Resumes</Link > */}
-                            </li>
+                            {user?.isStudent &&
+                                <li className="nav-item">
+                                    <Link style={{ textDecortion: "none" }} to="/upload-resume" className="nav-item"><i className="fa-solid fa-folder-open"></i> Upload Resume </Link>
+                                    {/* <Link className="nav-link active m-1.5" to={"/feature"}>My Resumes</Link > */}
+                                </li>
+                            }
                             <li className="nav-item">
                                 <Link to="/showjobs" className="nav-item"><i className="fa-solid fa-chart-line"></i> Job Match</Link>
                             </li>
-                            <li className="nav-item">
-                                <Link className="nav-item" to="/addjobs"><i className="fa-solid fa-sliders"></i> Add Jobs </Link>
-                                {/* <a href="#" className="nav-item"><i className="fa-solid fa-sliders"></i> Add Job </a> */}
-                            </li>
+                            {user?.isEmployee &&
+                                <li className="nav-item">
+                                    <Link to="/archeive" className="nav-item"><i class="fa-solid fa-box-archive"></i> Archeive </Link>
+                                </li>
+                            }
+                            {user?.isEmployee &&
+                                <li className="nav-item">
+                                    <Link className="nav-item" to="/view-candidates"><i className="fa-solid fa-sliders"></i> View Candidates </Link>
+                                </li>
+                            }
                             {/* LOGGED IN */}
                             <li className="nav-item" onClick={() => { handlelogout() }} >
-                                <a href="#" className="nav-item"><i className="fa-solid fa-sliders"></i> LogOut </a>
+                                <a href="#" className="nav-item"><i className="fa-solid fa-right-from-bracket fa-rotate-180"></i> Logout </a>
                             </li>
                         </ul>
 

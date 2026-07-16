@@ -1,10 +1,10 @@
 import Hero from "./Hero.js";
 
-function StudentForm() {
+function StudentForm({ userId }) {
 
     return (
         <>
-        <Hero />
+        <Hero userId={userId}/>
         </>
     )
 }

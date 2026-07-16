@@ -768,12 +768,16 @@
 
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import toast from "react-hot-toast";
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
 import Typography from "@mui/material/Typography";
+import { jwtDecode } from "jwt-decode";
 
 // If deployed on Render/Vercel, point this to your production backend URL string env variable
 const backendUrl = "http://localhost:3001";
+const token = localStorage.token;
+const userId = token ? jwtDecode(token).id : null;
 
 export default function Hero() {
     const [file, setFile] = useState(null);
@@ -781,6 +785,71 @@ export default function Hero() {
     const [loading, setLoading] = useState(false);
     const [resumeData, setResumeData] = useState(null);
     const [selectedRole, setSelectedRole] = useState(null);
+
+    if (!userId) {
+        window.location.reload();
+    }
+
+    const addMyScore = async (atsScore) => {
+        try {
+            const addScore = await axios.post(`${backendUrl}/addMyScore`, { userId: userId, atsScore: atsScore });
+            if (addScore.status === 201) {
+                toast.success(`ATS Score updated to : ${addScore?.data?.updateAtsScore?.atsScore}%`)
+            }
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    // const addMyResume = async () => {
+    //     try {
+    //         console.log(file);
+    //         const formdata = new FormData();
+    //         formdata.append("file", file);
+    //         formdata.append("userId", userId);
+    //         const addFile = await axios.post(`${backendUrl}/addMyResume`, formdata);
+    //         console.log(addFile);
+    //     } catch (error) {
+    //         console.log(error);
+    //     }
+    // }
+
+    const addMyResume = async (file, userId) => {
+        // 1. Structural Guard Clause
+        if (!file || !(file instanceof File)) {
+            alert("Please select a valid PDF or Docx file first!");
+            return;
+        }
+
+        try {
+            const formdata = new FormData();
+            formdata.append("file", file);
+            formdata.append("userId", userId);
+
+            // 2. Perform Network Call
+            const addFile = await axios.post(`${backendUrl}/addMyResume`, formdata, {
+                headers: {
+                    'Content-Type': 'multipart/form-data' // Explicit enforcement (optional but pristine)
+                }
+            });
+
+            console.log("Server Response:", addFile.data);
+
+            // 3. UI State Application Sync
+            if (addFile.data.success) {
+
+                // If you are keeping track of the resume link in local component state:
+                // setResumeUrl(addFile.data.url); 
+
+                toast.success("Resume saved successfully!");
+            } else {
+                alert(`Upload encountered a problem: ${addFile.data.message}`);
+            }
+        } catch (error) {
+            console.error("Axios network error:", error);
+            alert(error.response?.data?.message || "An error occurred during verification upload.");
+        }
+    };
 
     const handleFileChange = async (e) => {
         const selectedFile = e.target.files[0];
@@ -799,7 +868,7 @@ export default function Hero() {
     }
 
     useEffect(() => {
-        if(selectedRole && file){
+        if (selectedRole && file) {
             doParsing();
         }
     }, [selectedRole, file]);
@@ -816,11 +885,9 @@ export default function Hero() {
         try {
             setLoading(true);
             const res = await axios.post(`${backendUrl}/getText`, formData);
-            console.log("Synchronized Dashboard Data Loaded:", res.data);
             setData(res.data);
             setResumeData(res.data);
         } catch (error) {
-            console.error("Upload error:", error);
             alert(error.response?.data?.error || "Failed to parse resume structure accurately.");
             setFile(null); // Reset layout back to upload state on failure
         } finally {
@@ -880,110 +947,105 @@ export default function Hero() {
     // 2. EMPTY / UPLOADER STATE (Shows when no metrics data exists yet)
     if (!data) {
         return (
-            <div className="upload" style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "32px",
-                fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
-                padding: "40px 20px",
-                background: "linear-gradient(180deg, #fdfbf7 0%, #f5f0ff 100%)", // Soft, elegant background tint
-                borderRadius: "24px"
-            }}>
+            <div className="alluploadBody" style={{}}>
 
-                {/* Headline Area with a creative sub-badge */}
-                <div style={{ textAlign: "center" }}>
-                    <span style={{
-                        background: "linear-gradient(90deg, #e0d4ff, #f3ebff)",
-                        color: "#6f42c1",
-                        padding: "6px 16px",
-                        borderRadius: "100px",
-                        fontSize: "12px",
-                        fontWeight: "700",
-                        letterSpacing: "1.5px",
-                        textTransform: "uppercase",
-                        display: "inline-block",
-                        marginBottom: "16px",
-                        boxShadow: "0 4px 12px rgba(111, 66, 193, 0.08)"
-                    }}>
-                        ✨ AI-Powered Scanner
-                    </span>
+                <div className="upload" style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    height: "51%",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "32px",
+                    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                    padding: "11px 20px",
+                    background: "linear-gradient(180deg, #fdfbf7 0%, #f5f0ff 100%)", // Soft, elegant background tint
+                    borderRadius: "24px"
+                }}>
 
-                    <h2 style={{
-                        background: "linear-gradient(135deg, #4a154b 0%, #6f42c1 100%)",
-                        WebkitBackgroundClip: "text",
-                        WebkitTextFillColor: "transparent",
-                        fontSize: "42px",
-                        fontWeight: "800",
-                        lineHeight: "1.2",
-                        letterSpacing: "-1px",
-                        margin: "0 0 12px 0"
-                    }}>
-                        Check Your ATS Compatibility Score
-                    </h2>
+                    {/* Headline Area with a creative sub-badge */}
+                    <div style={{ textAlign: "center" }}>
+                        <span style={{
+                            background: "linear-gradient(90deg, #e0d4ff, #f3ebff)",
+                            color: "#6f42c1",
+                            padding: "6px 16px",
+                            borderRadius: "100px",
+                            fontSize: "12px",
+                            fontWeight: "700",
+                            letterSpacing: "1.5px",
+                            textTransform: "uppercase",
+                            display: "inline-block",
+                            marginBottom: "16px",
+                            boxShadow: "0 4px 12px rgba(111, 66, 193, 0.08)"
+                        }}>
+                            ✨ AI-Powered Scanner
+                        </span>
 
-                    <p style={{ color: "#7a7485", fontSize: "16px", margin: "0", lineHeight: "1.5" }}>
-                        Uncover hidden formatting errors and see exactly how recruiter software reads your resume.
-                    </p>
-                    {/* <div className="upload"> */}
-                    <div className="uploader" style={{ textAlign: "center", marginTop: "3.5rem" }} >
-                        <label htmlFor="file" style={{ width: "95vh", userSelect: "none" }}>
-                            <div className="drop-zone">
-                                <span className="drop-zone-icon" style={{ fontSize: "32px", display: "block", marginBottom: "8px" }}>📁</span>
-                                <h3><mark>Choose</mark> a PDF or drag it here</h3>
-                                <input type="file" id="file" accept="application/pdf" name="file" style={{ display: "none" }} onChange={handleFileChange} />
-                                <div className="hint">Maximum file size: 5 MB</div>
-                                <div className="tags">
-                                    <span>.pdf</span>
-                                    <span>🔒 Encrypted</span>
-                                    <span>⚡ Instant</span>
+                        <h2 style={{
+                            background: "linear-gradient(135deg, #4a154b 0%, #6f42c1 100%)",
+                            WebkitBackgroundClip: "text",
+                            WebkitTextFillColor: "transparent",
+                            fontSize: "42px",
+                            fontWeight: "800",
+                            lineHeight: "1.2",
+                            letterSpacing: "-1px",
+                            margin: "0 0 12px 0"
+                        }}>
+                            Check Your ATS Compatibility Score
+                        </h2>
+
+                        <p style={{ color: "#7a7485", fontSize: "16px", margin: "0", lineHeight: "1.5" }}>
+                            Uncover hidden formatting errors and see exactly how recruiter software reads your resume.
+                        </p>
+                        {/* <div className="upload"> */}
+                        <div className="uploader" style={{ textAlign: "center", marginTop: "3.5rem" }} >
+                            <label htmlFor="file" style={{ width: "95vh", userSelect: "none" }}>
+                                <div className="drop-zone">
+                                    <span className="drop-zone-icon" style={{ fontSize: "32px", display: "block", marginBottom: "8px" }}>📁</span>
+                                    <h3><mark>Choose</mark> a PDF or drag it here</h3>
+                                    <input type="file" id="file" accept="application/pdf" name="file" style={{ display: "none" }} onChange={handleFileChange} />
+                                    <div className="hint">Maximum file size: 5 MB</div>
+                                    <div className="tags">
+                                        <span>.pdf</span>
+                                        <span>🔒 Encrypted</span>
+                                        <span>⚡ Instant</span>
+                                    </div>
                                 </div>
-                            </div>
-                        </label>
+                            </label>
+                        </div>
                     </div>
-                </div>
 
-                {/* <label for="cars">Choose a car:</label>
-                <select name="cars" id="cars">
-                    <option value="Select a job role">Select a job role</option>
-                    <option value="volvo">Volvo</option>
-                    <option value="saab">Saab</option>
-                    <option value="opel">Opel</option>
-                    <option value="audi">Audi</option>
-                </select> */}
-
-                <div className="select-container">
-                    {/* <label for="job-role">Choose a job role</label> */}
-                    <select name="job_role" id="job-role" className="custom-select" onChange={(e) => { selectJob(e.target.value) }} required >
-                        <option value="" disabled selected>Select job preferences</option>
-                        <option value="ai-ml-analyst">AI ML Analyst</option>
-                        <option value="android-developer">Android Developer</option>
-                        <option value="applications-developer">Applications Developer</option>
-                        <option value="automation-engineer">Automation Engineer</option>
-                        <option value="backend-engineer">Backend Engineer</option>
-                        <option value="cloud-engineer">Cloud Engineer</option>
-                        <option value="cyber-security">Cyber Security</option>
-                        <option value="data-analysis">Data Analysis</option>
-                        <option value="data-engineer">Data Engineer</option>
-                        <option value="data-science">Data Science</option>
-                        <option value="front-end-developer">Front-End Developer</option>
-                        <option value="full-stack-developer">Full Stack Developer</option>
-                        <option value="java-developer">Java Developer</option>
-                        <option value="operations-engineer">Operations Engineer</option>
-                        <option value="python-developer">Python Developer</option>
-                        <option value="qa-engineer">QA Engineer</option>
-                        <option value="react-js">React JS</option>
-                        <option value="sde">SDE</option>
-                        <option value="sde-intern">SDE Intern</option>
-                        <option value="software-engineer">Software Engineer</option>
-                        <option value="software-testing">Software Testing</option>
-                        <option value="systems-engineer">Systems Engineer</option>
-                        <option value="ui-ux">UI/UX</option>
-                        <option value="web-developer">Web Developer</option>
-                        <option value="web-development">Web Development</option>
-                        <option value="other">Others</option>
-                    </select>
+                    <div className="select-container">
+                        {/* <label for="job-role">Choose a job role</label> */}
+                        <select name="job_role" id="job-role" className="custom-select" onChange={(e) => { selectJob(e.target.value) }} required >
+                            <option value="" disabled selected>Select job preferences</option>
+                            <option value="ai-ml-analyst">AI ML Analyst</option>
+                            <option value="android-developer">Android Developer</option>
+                            <option value="applications-developer">Applications Developer</option>
+                            <option value="automation-engineer">Automation Engineer</option>
+                            <option value="backend-engineer">Backend Engineer</option>
+                            <option value="cloud-engineer">Cloud Engineer</option>
+                            <option value="cyber-security">Cyber Security</option>
+                            <option value="data-analysis">Data Analysis</option>
+                            <option value="data-engineer">Data Engineer</option>
+                            <option value="data-science">Data Science</option>
+                            <option value="front-end-developer">Front-End Developer</option>
+                            <option value="full-stack-developer">Full Stack Developer</option>
+                            <option value="java-developer">Java Developer</option>
+                            <option value="operations-engineer">Operations Engineer</option>
+                            <option value="python-developer">Python Developer</option>
+                            <option value="qa-engineer">QA Engineer</option>
+                            <option value="react-js">React JS</option>
+                            <option value="sde">SDE</option>
+                            <option value="sde-intern">SDE Intern</option>
+                            <option value="software-engineer">Software Engineer</option>
+                            <option value="software-testing">Software Testing</option>
+                            <option value="systems-engineer">Systems Engineer</option>
+                            <option value="ui-ux">UI/UX</option>
+                            <option value="web-developer">Web Developer</option>
+                            <option value="web-development">Web Development</option>
+                            <option value="other">Others</option>
+                        </select>
+                    </div>
                 </div>
             </div>
         );
@@ -1001,8 +1063,15 @@ export default function Hero() {
                     <h2>Resume health overview</h2>
                     <p>⚡ Instant ATS compatibility analysis · powered by lavender AI</p>
                 </div>
-                <div className="btn-primary" style={{ cursor: "pointer" }} onClick={() => { setData(null); setSelectedRole(null) }}>
-                    <i className="ti ti-sparkles"></i> Analyze PDF
+                <div className="seprate-btns" style={{ display: "grid", justifyContent: "center", alignItems: "center", gap: "7px" }}>
+
+                    <div className="btn-primary" style={{ cursor: "pointer" }} onClick={() => { addMyResume(file, userId) }}>
+                        <i className="ti ti-sparkles"></i> Add My Resume
+                    </div>
+                    <div className="btn-primary" style={{ cursor: "pointer" }} onClick={() => { addMyScore(currentAtsScore) }}>
+                        <i className="ti ti-sparkles"></i> Add My Score
+                    </div>
+
                 </div>
             </div>
 
@@ -1014,7 +1083,7 @@ export default function Hero() {
                         <i className="ti ti-chart-dots stat-icon-bg"></i>
                     </div>
                     <div className="stat-number">
-                        {currentAtsScore}<span style={{ fontSize: "22px" }}>%</span>
+                        {currentAtsScore || 0}<span style={{ fontSize: "22px" }}>%</span>
                     </div>
                     <div className="stat-footer">
                         <i className="ti ti-trending-up trend-up"></i>
@@ -1294,9 +1363,6 @@ export default function Hero() {
                             </div>
                         </div>
                     </div>
-
-                    
-
                 </div>
             </div>
         </div>
