@@ -235,8 +235,7 @@ import React, { useState } from "react";
 import toast from "react-hot-toast";
 
 const backendUrl = process.env.REACT_APP_BACKEND_URL;
-// If dashboardUrl is coming from environment variables, grab it here:
-const dashboardUrl = process.env.REACT_APP_DASHBOARD_URL || "/dashboard"; 
+const dashboardUrl = process.env.REACT_APP_DASHBOARD_URL; 
 
 function Hero({ userId }) {
     const [data, setData] = useState({

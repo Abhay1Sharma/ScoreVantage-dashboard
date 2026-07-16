@@ -40,7 +40,7 @@ function Hero() {
                         {/* <span>ScoreVantage</span> */}
                         <div className="scorevantage-badge">
                             <i className="fa-solid fa-wand-magic-sparkles brand-icon"></i>
-                            <Link to="http://localhost:3000" className="badge-text" style={{ textDecoration: "none", color: "#985eb7" }}>ScoreVantage</Link>
+                            <Link to={process.env.REACT_APP_DASHBOARD_URL} className="badge-text" style={{ textDecoration: "none", color: "#985eb7" }}>ScoreVantage</Link>
                         </div>
                     </div>
                     {/* <Link className="navbar-brand" to={"/"} style={{ width: "30%", }}><i className="fa-solid fa-dumbbell" style={{ color: "red", height: "2rem", width: "2rem" }}> < span style={{ color: "#848080ff" }}>Find</span><span style={{ color: "#FF3D00" }}>Buddy</span></i> </Link> */}

@@ -775,7 +775,7 @@ import Typography from "@mui/material/Typography";
 import { jwtDecode } from "jwt-decode";
 
 // If deployed on Render/Vercel, point this to your production backend URL string env variable
-const backendUrl = "http://localhost:3001";
+const backendUrl = process.env.REACT_APP_BACKEND_URL;
 const token = localStorage.token;
 const userId = token ? jwtDecode(token).id : null;
 
