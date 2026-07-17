@@ -20,8 +20,8 @@ import CandidateDashboard from "./LandingPage/CandidateDashboard/CandidateDashbo
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
-const frontendUrl = process.env.REACT_APP_FRONTEND_URL;
 const backendUrl = process.env.REACT_APP_BACKEND_URL;
+const frontendUrl = process.env.REACT_APP_FRONTEND_URL;
 
 function App() {
   const [ready, setReady] = useState(false);

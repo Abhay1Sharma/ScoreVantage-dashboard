@@ -235,7 +235,7 @@ import React, { useState } from "react";
 import toast from "react-hot-toast";
 
 const backendUrl = process.env.REACT_APP_BACKEND_URL;
-const dashboardUrl = process.env.REACT_APP_DASHBOARD_URL; 
+const dashboardUrl = process.env.REACT_APP_DASHBOARD_URL;
 
 function Hero({ userId }) {
     const [data, setData] = useState({

@@ -4,10 +4,10 @@ import React, { useState } from "react";
 import toast from "react-hot-toast";
 import StudentForm from "../StudentForm/StudentForm.js";
 
-const backendUrl = process.env.REACT_APP_BACKEND_URL;
-const dashboardUrl = process.env.REACT_APP_DASHBOARD_URL;
 const token = localStorage.token;
 const userId = token ? jwtDecode(token).id : null;
+const backendUrl = process.env.REACT_APP_BACKEND_URL;
+const dashboardUrl = process.env.REACT_APP_DASHBOARD_URL;
 
 if (!token) {
     window.location.reload();

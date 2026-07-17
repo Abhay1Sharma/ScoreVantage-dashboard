@@ -4,9 +4,9 @@ import { jwtDecode } from "jwt-decode";
 import React, { useState } from "react";
 import { BlinkBlur } from "react-loading-indicators";
 
-const backendUrl = process.env.REACT_APP_BACKEND_URL;
 const token = localStorage.token;
 const Id = token ? jwtDecode(token).id : null;
+const backendUrl = process.env.REACT_APP_BACKEND_URL;
 
 function Hero() {
     const [ready, setReady] = useState(false);

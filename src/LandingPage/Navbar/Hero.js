@@ -31,8 +31,7 @@ function Hero() {
 
     return (
         <>
-            < nav className="navbar navbar-expand-lg sticky-top border-bottom" style={{ color: "#b581dc", backgroundColor: "#e9ddf5", height: "4rem", border: "none", position: "sticky", top: 0, zIndex: 100, boxShadow: "none" }
-            }>
+            < nav className="navbar navbar-expand-lg sticky-top border-bottom" style={{ color: "#b581dc", backgroundColor: "#e9ddf5", height: "4rem", border: "none", position: "sticky", top: 0, zIndex: 100, boxShadow: "none" }}>
                 <div className="container-fluid" style={{}}>
                     <div className="brand">
                         {/* <i className="fa-solid fa-wand-magic-sparkles brand-icon"></i> */}
