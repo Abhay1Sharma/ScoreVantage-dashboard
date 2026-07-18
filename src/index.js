@@ -8,8 +8,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { BlinkBlur } from "react-loading-indicators";
 
 import Home from './LandingPage/Home/Hero.js';
-import Navbar from './LandingPage/Navbar/Navbar.js';
 import Footer from './LandingPage/Footer/Footer.js';
+import Navbar from './LandingPage/Navbar/Navbar.js';
+import NoPage from "./LandingPage/NoPage/NoPage.js";
 import AddJobs from './LandingPage/AddJobs/AddJobs.js';
 import Archeive from './LandingPage/Archeive/Archeive.js';
 import ShowAllJobs from './LandingPage/ShowAllJobs/ShowAllJobs.js';
@@ -107,6 +108,7 @@ function App() {
             <Route path="/archeive" element={<Archeive />}></Route>
             <Route path="/view-candidates" element={<AllCandidates />} />
             <Route path="/my-dashboard" element={<CandidateDashboard />} />
+            <Route path="/*" element={<NoPage />}></Route>
           </Routes>
           <Footer />
         </div>

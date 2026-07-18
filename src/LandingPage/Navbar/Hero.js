@@ -65,6 +65,11 @@ function Hero() {
                             </li>
                             {user?.isEmployee &&
                                 <li className="nav-item">
+                                    <Link to="/addJobs" className="nav-item"><i class="fa-solid fa-box-archive"></i> Add Jobs </Link>
+                                </li>
+                            }
+                            {user?.isEmployee &&
+                                <li className="nav-item">
                                     <Link to="/archeive" className="nav-item"><i class="fa-solid fa-box-archive"></i> Archeive </Link>
                                 </li>
                             }

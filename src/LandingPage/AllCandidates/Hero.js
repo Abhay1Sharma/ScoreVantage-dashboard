@@ -2,6 +2,7 @@ import axios from "axios";
 import toast from "react-hot-toast";
 import { jwtDecode } from "jwt-decode";
 import React, { useState, useEffect } from "react";
+import { BlinkBlur } from "react-loading-indicators";
 
 const backendUrl = process.env.REACT_APP_BACKEND_URL;
 const token = localStorage.token;
@@ -9,6 +10,7 @@ const userId = token ? jwtDecode(token).id : null;
 
 function Hero() {
     const [user, setUser] = useState(null);
+    const [ready, setReady] = useState(false);
     const [allStudents, setAllStudents] = useState(null);
 
     const allCandidateInfo = async () => {
@@ -18,8 +20,10 @@ function Hero() {
             console.log(userInfo);
             setUser(userInfo.data.user);
             setAllStudents(res.data.allStudents);
+            setReady(true);
         } catch (error) {
             console.log(error);
+            toast.error("Try again, Something went wrong..");
         }
     }
 
@@ -60,7 +64,7 @@ function Hero() {
     const hrView = async (student) => {
         try {
             console.log(student);
-            const viewed = await axios.post(`${backendUrl}/hrView`, {studentId: student._id, userId: userId});
+            const viewed = await axios.post(`${backendUrl}/hrView`, { studentId: student._id, userId: userId });
             console.log(viewed);
         } catch (error) {
             console.log(error);
@@ -69,6 +73,18 @@ function Hero() {
 
 
     useEffect(() => { allCandidateInfo() }, []);
+
+    if (!ready) {
+        return (
+            <>
+                <div className="allJob-loading" style={{ height: "90vh" }}>
+                    <div className="loading">
+                        <BlinkBlur color="#9a5eb4" size="small" text="Please Wait " textColor="" />
+                    </div>
+                </div>
+            </>
+        )
+    }
 
     return (
         <>
