@@ -3598,7 +3598,7 @@ input:checked+.slider:before {
   margin: 0;
   line-height: 1.5;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  /* -webkit-line-clamp: 2; */
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -3866,7 +3866,7 @@ input:checked+.slider:before {
 .central-portal-core {
   font-size: 2.75rem;
   background: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%);
-  -webkit-background-clip: text;
+  /* -webkit-background-clip: text; */
   -webkit-text-fill-color: transparent;
 }
 
@@ -4053,7 +4053,7 @@ input:checked+.slider:before {
   font-weight: 900;
   letter-spacing: -2px;
   background: linear-gradient(135deg, var(--sv-404-purple-primary) 0%, var(--sv-404-purple-deep) 100%);
-  -webkit-background-clip: text;
+  /* -webkit-background-clip: text; */
   -webkit-text-fill-color: transparent;
   line-height: 1;
   user-select: none;
