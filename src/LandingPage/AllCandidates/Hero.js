@@ -86,6 +86,48 @@ function Hero() {
         )
     }
 
+    if (allStudents) {
+
+        return (
+            <>
+                <div className="AllCandidateEmptyState">
+                    <div className="container empty-state-wrapper" style={{ userSelect: "none", padding: "4rem 0" }}>
+                        <div className="row justify-content-center">
+
+                            {/* Video Container */}
+                            <div className="col-12 d-flex justify-content-center mb-4">
+                                <video
+                                    autoPlay
+                                    muted
+                                    loop
+                                    playsInline
+                                    disablePictureInPicture
+                                    className="empty-state-video"
+                                    style={{
+                                        maxWidth: "65vh",
+                                        mixBlendMode: "multiply", // Blends video background if it's white
+                                        filter: "grayscale(20%)"   // Gives it a slightly more professional tone
+                                    }}
+                                    src={'https://cdnl.iconscout.com/lottie/premium/preview-watermark/candidate-searching-for-job-animation-gif-download-9769675.mp4'}
+                                />
+                            </div>
+                            {/* Text Content */}
+                            <div className="col-lg-6 text-center" style = {{ width: "100%" }} >
+                                <h2 style={{ fontWeight: "600", letterSpacing: "-0.02em", color: "#111" }}>
+                                    No candidates are currently available
+                                </h2>
+                                <p style={{ color: "#666", fontSize: "1.1rem" }}>
+                                    No candidates to display yet. Post a job to start receiving applications.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </>
+        )
+    }
+
     return (
         <>
             <div className="cadidates" style={{ padding: "1rem" }}>

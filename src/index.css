@@ -1577,6 +1577,16 @@ input:checked+.slider:before {
   margin-bottom: 10px;
 }
 
+/* No Candiates */
+
+.AllCandidateEmptyState {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5rem;
+  width: 100%;
+}
+
 /* Footer & Interaction */
 .job-footer {
   gap: 16px;
