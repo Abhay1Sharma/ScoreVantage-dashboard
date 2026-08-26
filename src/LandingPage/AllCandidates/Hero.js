@@ -117,7 +117,7 @@ function Hero() {
                                     No candidates are currently available
                                 </h2>
                                 <p style={{ color: "#666", fontSize: "1.1rem" }}>
-                                    No candidates to display yet. Post a job to start receiving applications.
+                                    No candidates to display yet. Post a job to start receiving applications
                                 </p>
                             </div>
 
